@@ -32,28 +32,35 @@ addButton.addEventListener('click', () => {
 		else {
 			addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value);
 			const card = document.createElement('div');
-			for (let i = 0; i < library.length; i++) {
-				const book = library[i];
-				card.innerHTML = `
-					<div id="card-content">
-						<div>
-							${book.title} 
-							<br>
-							by
-							<br> 
-							${book.author} 
-							<br> 
-							Numer of Pages: ${book.pages}
-							<br>
-							${book.haveRead}
-						</div>
-						<button class="delete-button">Delete Book</button>
-					</div>`;
+			const book = library[library.length - 1];
+			card.innerHTML = `
+				<div id="card-content">
+					<div>
+						${book.title} 
+						<br>
+						by
+						<br> 
+						${book.author} 
+						<br> 
+						Numer of Pages: ${book.pages}
+						<br>
+						${book.haveRead}
+					</div>
+					<button class="delete-button">Delete Book</button>
+				</div>`;
 
-				card.classList.add('card');
-				container.appendChild(card);
-				event.preventDefault();
-			}
+			card.classList.add('card');
+			container.appendChild(card);
+			event.preventDefault();
+
+			const deleteBtn = card.querySelector('.delete-button');
+				deleteBtn.addEventListener('click', () => {
+				const index = library.findIndex(b => b.id === book.id);
+				if (index !== -1) {
+					library.splice(index, 1);
+				}
+				card.remove();
+        	});
 		}
 	} 
 	else {
