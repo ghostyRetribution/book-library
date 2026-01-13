@@ -6,18 +6,24 @@ function Book(title, author, pages) {
 	this.pages = pages;
 }
 
-function addBookToLibrary(title, author, pages) {
-	const book = new Book(title, author, pages);
-	book.id = crypto.randomUUID();
-	library.push(book);
-}
-
 const addButton = document.getElementById('add-button');
 const container = document.getElementById('container');
-
 const titleInput = document.getElementById('title');
 const authorInput = document.getElementById('author');
 const pagesInput = document.getElementById('pages');
+const readInput = document.getElementById('read');
+
+function addBookToLibrary(title, author, pages) {
+	const book = new Book(title, author, pages);
+	book.id = crypto.randomUUID();
+	book.haveRead = ''
+	if(readInput.checked) {
+		book.haveRead = 'Read'
+	} else {
+		book.haveRead = 'Have not read'
+	}
+	library.push(book);
+}
 
 addButton.addEventListener('click', () => {
 	if (container.children.length < 12) {
@@ -38,6 +44,8 @@ addButton.addEventListener('click', () => {
 							${book.author} 
 							<br> 
 							Numer of Pages: ${book.pages}
+							<br>
+							${book.haveRead}
 						</div>
 						<button id="delete-button">Delete Book</button>
 					</div>`;
@@ -52,7 +60,7 @@ addButton.addEventListener('click', () => {
 		alert('Finish the availabe books first!!');
 		event.preventDefault()
 	}
-	// titleInput.value = '';
-	// authorInput.value = '';
-	// pagesInput.value = '';
+	titleInput.value = '';
+	authorInput.value = '';
+	pagesInput.value = '';
 });
