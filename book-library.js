@@ -47,7 +47,7 @@ addButton.addEventListener('click', () => {
 							<br>
 							${book.haveRead}
 						</div>
-						<button id="delete-button">Delete Book</button>
+						<button class="delete-button">Delete Book</button>
 					</div>`;
 
 				card.classList.add('card');

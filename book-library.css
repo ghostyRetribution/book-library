@@ -79,7 +79,7 @@ input {
 	gap: 20px;
 }
 
-#delete-button {
+.delete-button {
 	background-color: red;
 	border: none;
 	color: white;
