@@ -13,19 +13,46 @@ function addBookToLibrary(title, author, pages) {
 }
 
 const addButton = document.getElementById('add-button');
-const card = document.querySelectorAll('.card');
+const container = document.getElementById('container');
 
 const titleInput = document.getElementById('title');
 const authorInput = document.getElementById('author');
 const pagesInput = document.getElementById('pages');
 
 addButton.addEventListener('click', () => {
-	addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value);
-	for (let i = 0; i < library.length; i++) {
-		const book = library[i];
-		card.forEach((card) => {
-			card.innerHTML = `title: ${book.title} <br> author: ${book.author} <br> pages: ${book.pages}`;
-			event.preventDefault();
-		});
+	if (container.children.length < 12) {
+		if (titleInput.value === '' || authorInput.value === '' || pagesInput.value === '' || pagesInput.value < 0)  
+			alert('Please add a valid book')
+		else {
+			addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value);
+			const card = document.createElement('div');
+			for (let i = 0; i < library.length; i++) {
+				const book = library[i];
+				card.innerHTML = `
+					<div id="card-content">
+						<div>
+							${book.title} 
+							<br>
+							by
+							<br> 
+							${book.author} 
+							<br> 
+							Numer of Pages: ${book.pages}
+						</div>
+						<button id="delete-button">Delete Book</button>
+					</div>`;
+
+				card.classList.add('card');
+				container.appendChild(card);
+				event.preventDefault();
+			}
+		}
+	} 
+	else {
+		alert('Finish the availabe books first!!');
+		event.preventDefault()
 	}
+	// titleInput.value = '';
+	// authorInput.value = '';
+	// pagesInput.value = '';
 });

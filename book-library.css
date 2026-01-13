@@ -1,6 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;1,300&display=swap');
 * {
 	padding: 0;
 	margin: 0;
+	font-family: 'Roboto', Arial, Helvetica, sans-serif;
 }
 
 body {
@@ -9,20 +11,89 @@ body {
 	justify-content: center;
 	height: 100vh;
 	flex-direction: column;
-	background-color: rgba(68, 32, 14, 0.864);
+	background-color: rgb(114, 28, 28);
+	color: white;
 }
 
 main {
-	width: 75vw;
+	width: 100%;
 	height: 100%;
 	display: flex;
-	align-items: center;
-	justify-content: center;
 	gap: 20px;
 }
 
+form {
+	background-color: rgb(122, 108, 108);
+	text-align: start;
+	padding: 50px 100px;
+	font-size: 1.5rem;
+}
+
+input {
+	padding: 5px 40px;
+}
+
+#add-button {
+	border: none;
+	padding: 20px 40px;
+	color: white;
+	background-color: rgb(32, 165, 121);
+	cursor: pointer;
+	margin-right: 65px;
+}
+
+#add-button:hover {
+	opacity: 70%;
+}
+
+#add-button:active {
+	opacity: 90%;
+}
+
+#container {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	height: 100%;
+	width: 100%;
+}
+
 .card {
-	height: 40%;
-	width: 25%;
-	background-color: white;
+	border: 2px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	margin-right: 20px;
+	margin-top: 10px;
+	height: 250px;
+	font-size: 1.5rem;
+}
+
+#card-content {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+#delete-button {
+	background-color: red;
+	border: none;
+	color: white;
+	height: 50px;
+	width: 100px;
+	border-radius: 8px;
+	align-self: flex-end;
+	cursor: pointer;
+}
+
+#delete-button:hover {
+	opacity: 60%;
+}
+
+#delete-button:active {
+	opacity: 80%;
 }
