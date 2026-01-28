@@ -16,11 +16,11 @@ const readInput = document.getElementById('read');
 function addBookToLibrary(title, author, pages) {
 	const book = new Book(title, author, pages);
 	book.id = crypto.randomUUID();
-	book.haveRead = ''
+	book.haveRead = '';
 	if(readInput.checked) {
-		book.haveRead = 'Read'
+		book.haveRead = 'Read';
 	} else {
-		book.haveRead = 'Have not read'
+		book.haveRead = 'Have not read';
 	}
 	library.push(book);
 }
@@ -28,7 +28,7 @@ function addBookToLibrary(title, author, pages) {
 addButton.addEventListener('click', () => {
 	if (container.children.length < 12) {
 		if (titleInput.value === '' || authorInput.value === '' || pagesInput.value === '' || pagesInput.value < 0)  
-			alert('Please add a valid book')
+			alert('Please add a valid book');
 		else {
 			addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value);
 			const card = document.createElement('div');
@@ -54,7 +54,7 @@ addButton.addEventListener('click', () => {
 			event.preventDefault();
 
 			const deleteBtn = card.querySelector('.delete-button');
-				deleteBtn.addEventListener('click', () => {
+			deleteBtn.addEventListener('click', () => {
 				const index = library.findIndex(b => b.id === book.id);
 				if (index !== -1) {
 					library.splice(index, 1);
@@ -65,7 +65,7 @@ addButton.addEventListener('click', () => {
 	} 
 	else {
 		alert('Finish the availabe books first!!');
-		event.preventDefault()
+		event.preventDefault();
 	}
 	titleInput.value = '';
 	authorInput.value = '';
