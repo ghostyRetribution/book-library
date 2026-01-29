@@ -1,9 +1,11 @@
 const library = [];
 
-function Book(title, author, pages) {
-	this.title = title;
-	this.author = author;
-	this.pages = pages;
+class Book {
+	constructor(title, author, pages) {
+		this.title = title;
+		this.author = author;
+		this.pages = pages;
+	}
 }
 
 const addButton = document.getElementById('add-button');
